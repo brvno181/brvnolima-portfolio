@@ -1,0 +1,284 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-bg: #ffffff;
+  --color-ink: #000000;
+  --color-muted: #999999;
+  --color-nav: rgba(0, 0, 0, 0.4);
+  --color-pill-light: rgba(0, 0, 0, 0.05);
+  --color-pill-dark: rgba(0, 0, 0, 0.2);
+
+  --radius-card: 10px;
+  --radius-nav: 8px;
+  --radius-pill: 999px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #000000;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss07" on;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #000000;
+    font-size: 16px;
+    line-height: 1.4em;
+    font-weight: 400;
+  }
+}
+
+/* Exact Framer Type Presets */
+.preset-h1 {
+  font-size: 96px;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1.1em;
+  font-feature-settings: "ss07" on;
+}
+
+@media (max-width: 1199px) {
+  .preset-h1 {
+    font-size: 56px;
+  }
+}
+
+@media (max-width: 809px) {
+  .preset-h1 {
+    font-size: 44px;
+  }
+}
+
+.preset-h2 {
+  font-size: 40px;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1.4em;
+  font-feature-settings: "ss07" on;
+}
+
+@media (max-width: 809px) {
+  .preset-h2 {
+    font-size: 32px;
+  }
+}
+
+.preset-h3 {
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1.4em;
+  font-feature-settings: "ss07" on;
+}
+
+@media (max-width: 809px) {
+  .preset-h3 {
+    font-size: 28px;
+  }
+}
+
+.preset-body-lg {
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.4em;
+  font-feature-settings: "blwf" on, "ss07" on;
+}
+
+@media (max-width: 809px) {
+  .preset-body-lg {
+    font-size: 20px;
+  }
+}
+
+.preset-ui {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.4em;
+  font-feature-settings: "ss07" on;
+}
+
+.preset-sm {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.4em;
+  font-feature-settings: "ss07" on;
+}
+
+/* Marquee animation for project cards (matching Framer Andrew ticker) */
+@keyframes ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-mask {
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgb(0, 0, 0) 12.5%,
+    rgb(0, 0, 0) 87.5%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgb(0, 0, 0) 12.5%,
+    rgb(0, 0, 0) 87.5%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: ticker-scroll 22s linear infinite;
+}
+
+/* Flip-up button micro-interaction (See all works / See full project) */
+.flip-btn-inner {
+  height: 23px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.flip-btn-track {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-btn:hover .flip-btn-track {
+  transform: translateY(-31px);
+}
+
+/* Free-form Case Study storytelling (Adobe Portfolio / Behance modular flow) */
+.case-story {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 8px 48px;
+}
+
+.case-story > h2,
+.case-story > h3 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.15em;
+  text-transform: uppercase;
+  color: #000000;
+  max-width: 1160px;
+  width: 100%;
+  margin: 48px auto 8px;
+  padding: 0 24px;
+}
+
+.case-story > p:not(:has(> img:only-child)) {
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.55em;
+  color: #111111;
+  max-width: 1160px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Standardized breathing room between images/grids and single-column text */
+.case-story > :is(p:has(> img:only-child), div:not(.case-text-cols)) + :is(h2, h3, p:not(:has(> img:only-child))) {
+  margin-top: 48px;
+}
+
+.case-story > :is(h2, h3, p:not(:has(> img:only-child))) + :is(p:has(> img:only-child), div:not(.case-text-cols)) {
+  margin-top: 48px;
+}
+
+.case-story > p:not(:has(> img:only-child)) + p:not(:has(> img:only-child)) {
+  margin-top: 16px;
+}
+
+.case-story > :is(h2, h3) + p:not(:has(> img:only-child)) {
+  margin-top: 12px;
+}
+
+.case-text-cols h2,
+.case-text-cols h3 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.1em;
+  text-transform: uppercase;
+  color: #000000;
+  margin: 0;
+}
+
+.case-text-cols p {
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.55em;
+  color: #111111;
+  margin: 0;
+}
+
+@media (max-width: 809px) {
+  .case-story > h2,
+  .case-story > h3,
+  .case-text-cols h2,
+  .case-text-cols h3 {
+    font-size: 24px;
+  }
+
+  .case-story > p,
+  .case-text-cols p {
+    font-size: 16px;
+  }
+
+  .case-story > h2,
+  .case-story > h3,
+  .case-story > p {
+    padding: 0 12px;
+  }
+}
+
+.case-story p:has(> img:only-child) {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.case-story > p:has(> img:only-child) img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.case-story strong {
+  font-weight: 600;
+}
+
+.case-story em {
+  font-style: italic;
+}

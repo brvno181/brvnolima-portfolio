@@ -1,0 +1,182 @@
+---
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const web3formsKey =
+  import.meta.env.PUBLIC_WEB3FORMS_KEY || '77c63907-d7ec-4cd1-b7f2-191e1028bd8c';
+---
+
+<footer id="contact" class="w-full p-[8px]">
+  <div
+    class="w-full bg-black text-white rounded-[10px] px-[16px] pt-[48px] pb-[16px] md:px-[32px] flex flex-col lg:flex-row gap-[48px] lg:gap-[32px]"
+  >
+    <!-- Left Column -->
+    <div class="flex-1 flex flex-col justify-between gap-[48px]">
+      <div class="flex flex-col gap-[32px]">
+        <h2 class="preset-h2 text-white m-0">{t.footer.title}</h2>
+
+        <div class="flex flex-col gap-[24px]">
+          <div class="flex flex-col gap-[4px]">
+            <span class="preset-ui text-[#999999]">{t.footer.emailLabel}</span>
+            <a
+              href="mailto:bruno.olg.lima.contato@gmail.com"
+              class="preset-ui text-white hover:underline w-fit"
+            >
+              bruno.olg.lima.contato@gmail.com
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-[4px]">
+            <span class="preset-ui text-[#999999]">{t.footer.channelsLabel}</span>
+            <div class="flex flex-col gap-[4px]">
+              <a
+                href="https://www.linkedin.com/in/brvnolima/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="preset-ui text-white hover:underline w-fit"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://www.behance.net/brvnolima"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="preset-ui text-white hover:underline w-fit"
+              >
+                Bēhance
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p
+        class="text-[14px] text-[#999999] m-0"
+        style="font-family: 'Helvetica Neue', Inter, sans-serif; letter-spacing: -0.02em; line-height: 1em;"
+      >
+        {t.footer.copyright}
+      </p>
+    </div>
+
+    <!-- Right Column (Form) -->
+    <div class="flex-1">
+      <form
+        id="contact-form"
+        data-key={web3formsKey}
+        data-sending={t.footer.sending}
+        data-submit={t.footer.submit}
+        data-success={t.footer.success}
+        data-error={t.footer.error}
+        class="flex flex-col gap-[20px]"
+      >
+        <div class="flex flex-col gap-[8px]">
+          <label for="cf-name" class="preset-sm text-[#999999]">{t.footer.nameLabel}</label>
+          <input
+            id="cf-name"
+            type="text"
+            name="name"
+            required
+            placeholder={t.footer.namePlaceholder}
+            class="w-full rounded-[8px] px-[14px] py-[12px] text-[14px] text-white placeholder:text-[#999999] focus:outline-none focus:border-white/40 transition-colors"
+            style="background-color: rgba(187, 187, 187, 0.15); border: 1px solid rgba(136, 136, 136, 0.1);"
+          />
+        </div>
+
+        <div class="flex flex-col gap-[8px]">
+          <label for="cf-email" class="preset-sm text-[#999999]">{t.footer.emailFieldLabel}</label>
+          <input
+            id="cf-email"
+            type="email"
+            name="email"
+            required
+            placeholder={t.footer.emailPlaceholder}
+            class="w-full rounded-[8px] px-[14px] py-[12px] text-[14px] text-white placeholder:text-[#999999] focus:outline-none focus:border-white/40 transition-colors"
+            style="background-color: rgba(187, 187, 187, 0.15); border: 1px solid rgba(136, 136, 136, 0.1);"
+          />
+        </div>
+
+        <div class="flex flex-col gap-[8px]">
+          <label for="cf-message" class="preset-sm text-[#999999]">{t.footer.messageLabel}</label>
+          <textarea
+            id="cf-message"
+            name="message"
+            required
+            placeholder={t.footer.messagePlaceholder}
+            class="w-full rounded-[8px] px-[14px] py-[12px] text-[14px] text-white placeholder:text-[#999999] focus:outline-none focus:border-white/40 transition-colors resize-y min-h-[220px]"
+            style="background-color: rgba(187, 187, 187, 0.15); border: 1px solid rgba(136, 136, 136, 0.1);"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full h-[44px] rounded-[8px] text-[14px] font-medium text-white hover:bg-white/20 transition-colors cursor-pointer"
+          style="background-color: rgba(187, 187, 187, 0.15);"
+        >
+          {t.footer.submit}
+        </button>
+
+        <p id="contact-status" class="preset-sm text-[#999999] min-h-[1em] m-0" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('contact-status');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form || !statusEl) return;
+
+    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    const key = form.dataset.key;
+    const sendingText = form.dataset.sending || 'Sending...';
+    const submitText = form.dataset.submit || 'Submit';
+    const successText = form.dataset.success || 'Message sent!';
+    const errorText = form.dataset.error || 'Error sending message.';
+
+    if (!key) {
+      const formData = new FormData(form);
+      const name = String(formData.get('name') || '');
+      const email = String(formData.get('email') || '');
+      const message = String(formData.get('message') || '');
+      const subject = encodeURIComponent(`Portfolio Contact — ${name}`);
+      const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+      window.location.href = `mailto:bruno.olg.lima.contato@gmail.com?subject=${subject}&body=${body}`;
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = sendingText;
+    statusEl.textContent = '';
+
+    try {
+      const formData = new FormData(form);
+      formData.append('access_key', key);
+
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        statusEl.textContent = successText;
+        form.reset();
+      } else {
+        statusEl.textContent = errorText;
+      }
+    } catch {
+      statusEl.textContent = errorText;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = submitText;
+    }
+  });
+</script>

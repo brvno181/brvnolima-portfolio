@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+
+# Source design/mockup archives not used on the live website
+*.zip
+*.psd
+*.fig
+*.mp4
+*.heic
+*.pdf
+public/TCC PORTFOLIO/Freebie Galaxy S25 - 4 Mockups Scenes - PSD & FIG/
+public/Angriff Moodboard/SITE/WOLF CONCEPT

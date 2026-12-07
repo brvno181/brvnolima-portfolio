@@ -1,0 +1,116 @@
+---
+import { getLocalePath, ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  slug: string;
+  title: string;
+  services: string[];
+  coverColor?: string;
+  coverImage?: string;
+  locale: Locale;
+  className?: string;
+}
+
+const {
+  slug,
+  title,
+  services,
+  coverColor = '#141414',
+  coverImage,
+  locale,
+  className = 'aspect-[4/5]',
+} = Astro.props;
+
+const href = getLocalePath(locale, `/works/${slug}`);
+const openLabel = ui[locale].home.openProject;
+const tickerItems = Array.from({ length: 8 }, () => title);
+---
+
+<a
+  href={href}
+  data-work-card
+  class:list={[
+    'work-card group relative block w-full rounded-[10px] overflow-hidden bg-black',
+    className,
+  ]}
+  style={`background-color: ${coverColor};`}
+>
+  {coverImage && (
+    <img
+      src={coverImage}
+      alt={title}
+      loading="lazy"
+      class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+    />
+  )}
+
+  <!-- Desktop Hover Ticker Overlay (With Ticker variant >=1200px) -->
+  <div
+    class="hidden xl:flex absolute inset-0 items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+    style="backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); background-color: rgba(0, 0, 0, 0.14);"
+  >
+    <div class="w-full overflow-hidden ticker-mask py-4">
+      <div class="ticker-track">
+        {tickerItems.map((item) => (
+          <div class="flex items-center gap-[48px] pr-[48px] shrink-0">
+            <span class="preset-h3 text-white select-none">•</span>
+            <h3 class="preset-h3 text-white whitespace-nowrap m-0">{item}</h3>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop Cursor Follower Pill ("Open Project") -->
+  <span
+    data-cursor-pill
+    class="hidden xl:inline-flex items-center justify-center fixed top-0 left-0 z-40 pointer-events-none opacity-0 transition-opacity duration-150 preset-sm text-white px-[16px] py-[8px] rounded-[50px] whitespace-nowrap"
+    style="backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); background-color: rgba(0, 0, 0, 0.25); transform: translate3d(-9999px, -9999px, 0);"
+  >
+    {openLabel}
+  </span>
+
+  <!-- Tablet/Mobile Details Overlay (With Details variant <1200px) -->
+  <div
+    class="flex xl:hidden absolute inset-0 flex-col items-center justify-center p-5 gap-6 text-center"
+    style="backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); background-color: rgba(0, 0, 0, 0.25);"
+  >
+    <h3 class="preset-h2 text-white m-0">{title}</h3>
+    <div class="flex flex-wrap items-center justify-center gap-1">
+      {services.map((service) => (
+        <span
+          class="preset-ui text-white px-[16px] py-[8px] rounded-[40px]"
+          style="background-color: rgba(0, 0, 0, 0.2); backdrop-filter: blur(10px);"
+        >
+          {service}
+        </span>
+      ))}
+    </div>
+  </div>
+</a>
+
+<script>
+  // Attach smooth custom cursor follower pill to each desktop work card
+  const cards = document.querySelectorAll<HTMLElement>('[data-work-card]');
+  cards.forEach((card) => {
+    if (card.dataset.cursorBound) return;
+    card.dataset.cursorBound = 'true';
+
+    const pill = card.querySelector<HTMLElement>('[data-cursor-pill]');
+    if (!pill) return;
+
+    card.addEventListener('mouseenter', () => {
+      pill.style.opacity = '1';
+    });
+
+    card.addEventListener('mouseleave', () => {
+      pill.style.opacity = '0';
+    });
+
+    card.addEventListener('mousemove', (e) => {
+      const x = e.clientX + 14;
+      const y = e.clientY + 14;
+      pill.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    });
+  });
+</script>

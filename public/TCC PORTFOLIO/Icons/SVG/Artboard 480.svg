@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100.39 51.06">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #000;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-3 {
+        opacity: .4;
+      }
+    </style>
+  </defs>
+  <g id="Sound">
+    <g>
+      <rect class="cls-1" x="55.01" y="13.56" width="4.12" height="23.93" rx="2.06" ry="2.06"/>
+      <rect class="cls-1" x="48.14" y="0" width="4.12" height="51.06" rx="2.06" ry="2.06"/>
+      <rect class="cls-1" x="41.26" y="9.19" width="4.12" height="32.67" rx="2.06" ry="2.06"/>
+      <rect class="cls-1" x="13.75" y="18.18" width="4.12" height="14.69" rx="2.06" ry="2.06"/>
+      <rect class="cls-1" x="6.88" y="13.56" width="4.12" height="23.93" rx="2.06" ry="2.06"/>
+      <rect class="cls-1" x="0" y="18.18" width="4.12" height="14.69" rx="2.06" ry="2.06"/>
+      <rect class="cls-1" x="27.51" y="13.56" width="4.12" height="23.93" rx="2.06" ry="2.06"/>
+      <rect class="cls-1" x="20.63" y="15.93" width="4.12" height="19.19" rx="2.06" ry="2.06"/>
+      <rect class="cls-1" x="61.89" y="18.18" width="4.12" height="14.69" rx="2.06" ry="2.06"/>
+      <rect class="cls-1" x="68.77" y="13.56" width="4.12" height="23.93" rx="2.06" ry="2.06"/>
+      <rect class="cls-1" x="75.64" y="7.84" width="4.12" height="35.38" rx="2.06" ry="2.06"/>
+      <rect class="cls-1" x="34.38" y="7.84" width="4.12" height="35.38" rx="2.06" ry="2.06"/>
+      <rect class="cls-1" x="96.27" y="18" width="4.12" height="15.06" rx="2.06" ry="2.06"/>
+      <rect class="cls-1" x="82.52" y="9.19" width="4.12" height="32.67" rx="2.06" ry="2.06"/>
+      <rect class="cls-1" x="89.4" y="13.24" width="4.12" height="24.58" rx="2.06" ry="2.06"/>
+    </g>
+  </g>
+  <g id="GRID">
+    <g class="cls-3">
+      <rect class="cls-2" x="-13.77" y="-41.5" width="127.93" height="134.88"/>
+    </g>
+  </g>
+</svg>

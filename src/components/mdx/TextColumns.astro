@@ -1,0 +1,12 @@
+---
+// Two-column editorial text block matching Adobe Portfolio's side-by-side storytelling layout
+---
+
+<div class="case-text-cols grid grid-cols-1 md:grid-cols-2 gap-x-[40px] gap-y-[20px] max-w-[1160px] w-full mx-auto px-[16px] md:px-[24px] py-[40px] md:py-[56px]">
+  <div class="flex flex-col gap-[20px]">
+    <slot name="left" />
+  </div>
+  <div class="flex flex-col gap-[20px]">
+    <slot name="right" />
+  </div>
+</div>

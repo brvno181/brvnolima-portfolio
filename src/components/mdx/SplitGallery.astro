@@ -1,0 +1,49 @@
+---
+interface ImageItem {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  left: ImageItem;
+  topRight: ImageItem;
+  bottomRight: ImageItem;
+  leftRatio?: number;
+  rightRatio?: number;
+}
+
+const { left, topRight, bottomRight, leftRatio = 1, rightRatio = 1 } = Astro.props;
+---
+
+<div class="flex flex-col md:flex-row gap-[8px] w-full items-stretch">
+  <div
+    class="overflow-hidden rounded-[10px] ring-1 ring-black/[0.06] min-w-0"
+    style={`flex: ${leftRatio} 1 0%;`}
+  >
+    <img
+      src={left.src}
+      alt={left.alt}
+      loading="lazy"
+      class="w-full h-full object-cover block rounded-[10px]"
+    />
+  </div>
+
+  <div class="flex flex-col gap-[8px] min-w-0" style={`flex: ${rightRatio} 1 0%;`}>
+    <div class="flex-1 overflow-hidden rounded-[10px] ring-1 ring-black/[0.06]">
+      <img
+        src={topRight.src}
+        alt={topRight.alt}
+        loading="lazy"
+        class="w-full h-full object-cover block rounded-[10px]"
+      />
+    </div>
+    <div class="flex-1 overflow-hidden rounded-[10px] ring-1 ring-black/[0.06]">
+      <img
+        src={bottomRight.src}
+        alt={bottomRight.alt}
+        loading="lazy"
+        class="w-full h-full object-cover block rounded-[10px]"
+      />
+    </div>
+  </div>
+</div>

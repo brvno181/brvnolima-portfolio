@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui, getLocalePath, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+
+const projects = (
+  await getCollection('projects', ({ data }) => data.locale === locale)
+).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title={`${t.works.title} — Brvno Lima`} locale={locale}>
+  <section class="w-full p-[8px] flex flex-col gap-[8px]">
+    {projects.map((project) => {
+      const href = getLocalePath(locale, `/works/${project.data.projectSlug}`);
+      return (
+        <a
+          href={href}
+          class="group relative block w-full h-[75vh] xl:h-[855px] rounded-[10px] overflow-hidden bg-black"
+          style={`background-color: ${project.data.coverColor};`}
+        >
+          {project.data.coverImage && (
+            <img
+              src={project.data.coverImage}
+              alt={project.data.title}
+              loading="lazy"
+              class="absolute inset-0 w-full h-full object-cover object-center brightness-[0.8] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+          )}
+
+          <!-- Full-area blur overlay + centered title & service pills ("With Details" variant) -->
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center p-[20px] gap-[24px] text-center"
+            style="backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);"
+          >
+            <h2 class="preset-h2 text-white m-0">{project.data.title}</h2>
+
+            <div class="flex flex-wrap items-center justify-center gap-[4px]">
+              {project.data.services.map((service) => (
+                <span
+                  class="preset-ui text-white px-[16px] py-[8px] rounded-[40px]"
+                  style="background-color: rgba(0, 0, 0, 0.2); backdrop-filter: blur(10px);"
+                >
+                  {service}
+                </span>
+              ))}
+            </div>
+          </div>
+        </a>
+      );
+    })}
+  </section>
+</BaseLayout>

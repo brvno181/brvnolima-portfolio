@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import CaseStudyView from '../../views/CaseStudyView.astro';
+
+export async function getStaticPaths() {
+  const projects = (
+    await getCollection('projects', ({ data }) => data.locale === 'en')
+  ).sort((a, b) => a.data.order - b.data.order);
+
+  return projects.map((project, index) => ({
+    params: { slug: project.data.projectSlug },
+    props: {
+      project,
+      nextProject: projects[(index + 1) % projects.length],
+    },
+  }));
+}
+
+const { project, nextProject } = Astro.props;
+---
+
+<CaseStudyView project={project} nextProject={nextProject} locale="en" />

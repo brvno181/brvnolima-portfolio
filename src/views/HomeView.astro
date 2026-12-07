@@ -1,0 +1,144 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { ui, getLocalePath, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+
+const projects = (
+  await getCollection('projects', ({ data }) => data.locale === locale)
+)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+
+const worksHref = getLocalePath(locale, '/works');
+---
+
+<BaseLayout title="Brvno Lima" locale={locale}>
+  <!-- Hero Section (95vh, rounded 10px, pure black background + centered bottom-aligned Brvno Lima) -->
+  <section class="w-full h-[95vh] p-[8px]">
+    <div
+      class="relative w-full h-full bg-black rounded-[10px] overflow-hidden flex items-center xl:items-end justify-center"
+    >
+      <div id="hero-title-wrap" class="relative z-[4] w-full px-[24px] md:px-[32px] pb-[8px] flex justify-center">
+        <h1
+          id="hero-fit-title"
+          class="text-white font-normal whitespace-nowrap m-0 select-none text-center w-fit mx-auto"
+          style="font-size: 16.5vw; letter-spacing: -0.06em; line-height: 0.96em; padding-right: 0.05em; font-feature-settings: 'ss07' on;"
+        >
+          Brvno Lima
+        </h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2x2 Projects Grid + Centered Floating "See all works" Pill -->
+  <section class="relative w-full px-[8px]">
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-[8px] w-full">
+      {projects.map((project) => (
+        <ProjectCard
+          slug={project.data.projectSlug}
+          title={project.data.title}
+          services={project.data.services}
+          coverColor={project.data.coverColor}
+          coverImage={project.data.coverImage}
+          locale={locale}
+        />
+      ))}
+    </div>
+
+    <!-- Floating "See all works" pill dead-center at intersection of 4 cards on desktop -->
+    <a
+      href={worksHref}
+      class="flip-btn inline-flex items-center justify-center gap-[10px] bg-white text-black rounded-[45px] px-[16px] py-[10px] shadow-sm xl:absolute xl:top-1/2 xl:left-1/2 xl:-translate-x-1/2 xl:-translate-y-1/2 z-20 mt-4 mx-auto xl:mt-0 xl:mx-0 flex w-fit"
+    >
+      <span class="flip-btn-inner">
+        <span class="flip-btn-track">
+          <span class="preset-ui text-black leading-[23px] h-[23px] block">{t.home.seeAllWorks}</span>
+          <span class="preset-ui text-black leading-[23px] h-[23px] inline-flex items-center gap-[8px]">
+            {t.home.seeAllWorks}
+            <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+              <path d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z" />
+            </svg>
+          </span>
+        </span>
+      </span>
+    </a>
+  </section>
+
+  <!-- About Me & Services + Sticky B&W Portrait (50/50 matching Framer) -->
+  <section id="about" class="w-full pt-[8px] flex flex-col xl:flex-row gap-[8px]">
+    <!-- Left Column -->
+    <div class="flex-1 px-[16px] md:px-[32px] py-[48px] flex flex-col gap-[72px]">
+      <div class="max-w-[720px] flex flex-col gap-[24px]">
+        <h2 class="preset-h2 text-black m-0">{t.home.aboutLabel}</h2>
+        <p class="preset-body-lg text-black m-0">{t.home.aboutP1}</p>
+        <p class="preset-body-lg text-black m-0">{t.home.aboutP2}</p>
+      </div>
+
+      <div class="max-w-[720px] flex flex-col gap-[24px]">
+        <h2 class="preset-h2 text-black m-0">{t.home.servicesLabel}</h2>
+        <div class="flex flex-wrap gap-[8px]">
+          {t.home.services.map((service) => (
+            <span
+              class="preset-body-lg text-black px-[16px] py-[8px] rounded-[40px]"
+              style="background-color: rgba(0, 0, 0, 0.05); backdrop-filter: blur(10px);"
+            >
+              {service}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column (Sticky Square B&W Portrait) -->
+    <div class="flex-1 px-[8px] pb-[8px] xl:pb-0">
+      <div class="xl:sticky xl:top-[8px] flex items-center justify-center xl:min-h-[806px]">
+        <div class="w-full max-w-[588px] aspect-square rounded-[10px] overflow-hidden bg-[#f2f2f2]">
+          <img
+            src="/Colado 2026-12-07 às 0.31.56.png"
+            alt="Brvno Lima"
+            loading="lazy"
+            class="w-full h-full object-cover grayscale"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Fit "Brvno Lima" edge-to-edge cleanly inside the Hero container (just like Framer Fit Text)
+  const wrap = document.getElementById('hero-title-wrap');
+  const title = document.getElementById('hero-fit-title');
+
+  function fitHeroText() {
+    if (!wrap || !title) return;
+    const style = getComputedStyle(wrap);
+    const available =
+      wrap.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    if (available <= 0) return;
+
+    title.style.fontSize = '100px';
+    const measured = title.getBoundingClientRect().width;
+    if (measured > 0) {
+      const targetSize = (available / measured) * 100 * 0.985;
+      title.style.fontSize = `${targetSize}px`;
+    }
+  }
+
+  if (wrap && title) {
+    fitHeroText();
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(fitHeroText);
+    }
+    const ro = new ResizeObserver(fitHeroText);
+    ro.observe(wrap);
+  }
+</script>

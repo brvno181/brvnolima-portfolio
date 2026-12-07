@@ -1,0 +1,124 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ImageGrid from '../components/mdx/ImageGrid.astro';
+import SplitGallery from '../components/mdx/SplitGallery.astro';
+import TextColumns from '../components/mdx/TextColumns.astro';
+import { ui, getLocalePath, type Locale } from '../i18n/ui';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  nextProject: CollectionEntry<'projects'>;
+  locale: Locale;
+}
+
+const { project, nextProject, locale } = Astro.props;
+const t = ui[locale];
+const { Content } = await render(project);
+
+const nextHref = getLocalePath(locale, `/works/${nextProject.data.projectSlug}`);
+---
+
+<BaseLayout title={`${project.data.title} — Brvno Lima`} description={project.data.intro} locale={locale}>
+  <!-- Section - Hero (100vh desktop, 80vh tablet, 75vh mobile, rounded 10px, blur 5px, centered H1) -->
+  <section class="w-full h-[75vh] md:h-[80vh] xl:h-screen p-[8px]">
+    <div
+      class="relative w-full h-full rounded-[10px] overflow-hidden bg-black flex items-center justify-center"
+      style={`background-color: ${project.data.coverColor};`}
+    >
+      {project.data.heroImage && (
+        <img
+          src={project.data.heroImage}
+          alt={project.data.title}
+          class="absolute inset-0 w-full h-full object-cover object-center brightness-[0.9]"
+        />
+      )}
+      <div
+        class="relative z-10 w-full h-full flex items-center justify-center p-[40px] text-center"
+        style="backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);"
+      >
+        <h1 class="preset-h1 text-white m-0">{project.data.title}</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section - Details (Metadata left + Intro & optional CTA right, matching Framer) -->
+  <section class="w-full bg-white px-[16px] py-[40px] xl:px-[32px] xl:py-[80px]">
+    <div class="flex flex-col xl:flex-row gap-[48px] xl:gap-[32px]">
+      <dl class="xl:w-[320px] shrink-0 flex flex-col gap-[24px] m-0">
+        <div>
+          <dt class="preset-ui text-[#999999] m-0">{t.case.client}</dt>
+          <dd class="preset-ui text-black m-0 mt-[4px]">{project.data.client}</dd>
+        </div>
+        <div>
+          <dt class="preset-ui text-[#999999] m-0">{t.case.year}</dt>
+          <dd class="preset-ui text-black m-0 mt-[4px]">{project.data.year}</dd>
+        </div>
+        <div>
+          <dt class="preset-ui text-[#999999] m-0">{t.case.services}</dt>
+          <dd class="preset-ui text-black m-0 mt-[4px] flex flex-col">
+            {project.data.services.map((s) => (
+              <span>{s}</span>
+            ))}
+          </dd>
+        </div>
+      </dl>
+
+      <div class="flex-1 flex flex-col gap-[32px] max-w-[900px]">
+        <p class="preset-body-lg text-black m-0">{project.data.intro}</p>
+
+        {project.data.externalUrl && (
+          <a
+            href={project.data.externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flip-btn inline-flex items-center justify-center gap-[10px] bg-black text-white rounded-[45px] px-[16px] py-[10px] w-fit"
+          >
+            <span class="flip-btn-inner">
+              <span class="flip-btn-track">
+                <span class="preset-ui text-white leading-[23px] h-[23px] block">
+                  {t.case.seeFullProject}
+                </span>
+                <span class="preset-ui text-white leading-[23px] h-[23px] inline-flex items-center gap-[8px]">
+                  {t.case.seeFullProject}
+                  <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z" />
+                  </svg>
+                </span>
+              </span>
+            </span>
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Free-form Storytelling & Images (Adobe Portfolio / Behance modular flow) -->
+  <article class="case-story">
+    <Content components={{ ImageGrid, SplitGallery, TextColumns }} />
+  </article>
+
+  <!-- Section - Next project (50/50 matching Framer) -->
+  <section class="w-full px-[8px] flex flex-col xl:flex-row gap-[8px]">
+    <a
+      href={nextHref}
+      class="flex-1 rounded-[10px] flex items-center justify-center aspect-[4/3] xl:aspect-auto xl:h-[875px] hover:bg-black/15 transition-colors"
+      style="background-color: rgba(0, 0, 0, 0.1);"
+    >
+      <h2 class="preset-h2 text-black m-0">{t.case.nextProject}</h2>
+    </a>
+
+    <div class="flex-1">
+      <ProjectCard
+        slug={nextProject.data.projectSlug}
+        title={nextProject.data.title}
+        services={nextProject.data.services}
+        coverColor={nextProject.data.coverColor}
+        coverImage={nextProject.data.coverImage}
+        locale={locale}
+        className="aspect-[4/5] xl:aspect-auto xl:h-[875px]"
+      />
+    </div>
+  </section>
+</BaseLayout>

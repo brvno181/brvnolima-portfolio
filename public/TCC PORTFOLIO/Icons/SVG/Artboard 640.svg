@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 73.11 73.11">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #000;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-3 {
+        opacity: .4;
+      }
+    </style>
+  </defs>
+  <g id="Historico">
+    <g>
+      <path class="cls-1" d="M36.56,0C16.37,0,0,16.37,0,36.56s16.37,36.56,36.56,36.56,36.56-16.37,36.56-36.56S56.75,0,36.56,0ZM36.56,67.88c-17.3,0-31.33-14.02-31.33-31.33S19.26,5.23,36.56,5.23s31.33,14.02,31.33,31.33-14.03,31.33-31.33,31.33Z"/>
+      <g>
+        <rect class="cls-1" x="9.96" y="33.77" width="29.24" height="5.58"/>
+        <rect class="cls-1" x="21.86" y="21.94" width="29.24" height="5.58" transform="translate(11.75 61.21) rotate(-90)"/>
+      </g>
+    </g>
+  </g>
+  <g id="GRID">
+    <g class="cls-3">
+      <rect class="cls-2" x="-24.18" y="-27.86" width="127.93" height="134.88"/>
+    </g>
+  </g>
+</svg>
